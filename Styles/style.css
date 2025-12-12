@@ -1,0 +1,129 @@
+body {
+    background: radial-gradient(circle at top, #225533 0, #000 60%);
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.card {
+    box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.6);
+    border-radius: 0.75rem;
+}
+
+.list-group-item {
+    border-color: rgba(255, 255, 255, 0.08);
+}
+
+a {
+    text-decoration: none;
+}
+
+.bg-kerts-intro {
+    background-color: rgba(25, 135, 84, 0.2);
+}
+
+.btn {
+    border-radius: 999px;
+}
+/* Container komt OVER de header, maar ONDER de navigatie */
+.snow-container {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 5;           /* onder navbar */
+}
+
+/* navbar moet erboven staan */
+.navbar, nav, header {
+    position: relative;
+    z-index: 10 !important;
+}
+
+/* Let It Snow*/
+/* De sneeuwlaag in de navbar */
+nav .snow-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    /* ❄️ BELANGRIJK: deze div zelf vangt geen muisklikken meer */
+    pointer-events: none;
+}
+
+/* De echte navbar-content mag wél muisklikken krijgen */
+nav .snow-container .container-fluid {
+    pointer-events: auto;
+}
+
+/* Basis styling voor vlokken */
+.snowflake {
+    position: absolute;
+    top: -20%;
+    color: white;
+    animation: snowfall linear infinite;
+    user-select: none;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+
+    /* Vlokken zelf blokkeren ook niets */
+    pointer-events: none;
+}
+
+/* Lagen (diepte-effect) */
+.snow-bg {
+    animation-duration: 4s;
+    opacity: 0.4;
+    filter: blur(1px);
+}
+
+.snow-mid {
+    animation-duration: 7s;
+    opacity: 0.7;
+}
+
+.snow-fg {
+    animation-duration: 10s;
+    opacity: 1;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.7));
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateX(0) translateY(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(var(--snow-drift)) translateY(140%);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .card {
+        margin-bottom: 0.5rem;
+    }
+
+    .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+}
+
+@media (min-width: 577px) and (max-width: 992px) {
+    h1 {
+        font-size: 1.9rem;
+    }
+}
